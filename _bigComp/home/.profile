@@ -12,6 +12,7 @@ export PARALLEL_HOME="$HOME/.config/parallel"
 
 export XDG_SESSION_TYPE=wayland
 export XDG_CURRENT_DESKTOP=sway
+export XBPS_PKG_DIR="$HOME/b"
 
 if [[ -z "$WAYLAND_DISPLAY" ]] && [[ -n "$XDG_VTNR" ]] && [[ "$XDG_VTNR" -eq 1 ]] ; then
    exec sway

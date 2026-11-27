@@ -117,6 +117,7 @@ alias ww="firefox"
 alias battery="acpi -b"
 alias zzz="aplay -q ~/music/xpMus/shutdown.wav; systemctl suspend"
 alias zz="aplay -q ~/music/xpMus/shutdown.wav; systemctl suspend"
+alias shutdown="doas poweroff"
 
 alias ла="swaymsg input type:keyboard xkb_switch_layout next"
 alias ru="swaymsg input type:keyboard xkb_switch_layout next"

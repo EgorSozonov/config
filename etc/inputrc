@@ -4,7 +4,5 @@ set input-meta on
 set convert-meta off
 set output-meta on
 
-"\e[A": history-search-backward
-"\e[B": history-search-forward
 "\e\C-e": shell-expand-line
 

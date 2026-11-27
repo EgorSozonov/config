@@ -1,4 +1,3 @@
-tabs -3
 export PS1="\[\e[38;5;46m\e[4m\]\W\[\e[0m\] "
 
 HISTCONTROL=ignoreboth
@@ -21,4 +20,6 @@ stty intr ^C
 umask 077
 source ~/.config/utils
 source ~/.config/aliases
+
+tabs -3
 
