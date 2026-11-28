@@ -86,6 +86,8 @@ vim.keymap.set("v", "<leader>j", ":m '<-2<CR>gv") -- move line down
 vim.keymap.set("v", "<leader>k", ":m '>+1<CR>gv") -- move line up
 vim.keymap.set("n", "<leader>j", ":m-2<CR>")
 vim.keymap.set("n", "<leader>k", ":m+<CR>")
+map("n", "<Tab>", "<C-w>w") -- next portal
+map("n", "<C-i>", "<C-i>")
 map("n", "H", "24h")
 map("n", "L", "24l")
 map("n", "<C-h>", "24h")

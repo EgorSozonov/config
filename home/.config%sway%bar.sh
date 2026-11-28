@@ -31,11 +31,11 @@ function output() {
 {"name":"start", "full_text": "   ",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right":1, "border_bottom": 0},
-{"name":"time", "full_text":" $(date '+%H:%M (%d)') ",
+{"name":"time", "full_text":"  $(date '+%H:%M (%d)')  ",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right":1, "border_bottom": 0,
    "border_left": 0 },
-{"name":"minim", "full_text": "   ",
+{"name":"minim", "full_text": "    ",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right":0, "border_bottom": 0,
    "border_left": 0 },
@@ -43,31 +43,27 @@ function output() {
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right":0, "border_bottom": 0,
    "border_left": 0 },
-{"name":"close", "full_text": "  ",
+{"name":"close", "full_text": "   ",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right": 1, "border_bottom": 0,
    "border_left": 0 },
-{"name":"battery", "full_text":"$batterySymb", "color": "$batteryColor",
+{"name":"battery", "full_text":" $batterySymb ", "color": "$batteryColor",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right": 1, "border_bottom": 0,
    "border_left": 0 },
-{"name":"layout", "full_text": " la:ru ",
+{"name":"keyboard", "full_text": "    ",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right": 1, "border_bottom": 0,
    "border_left": 0 },
-{"name":"keyboard", "full_text": "  ",
+{"name":"sound", "full_text": "    ",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right": 1, "border_bottom": 0,
    "border_left": 0 },
-{"name":"sound", "full_text": "  ",
+{"name":"wifi", "full_text": "    ",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right": 1, "border_bottom": 0,
    "border_left": 0 },
-{"name":"wifi", "full_text": "  ",
-   "separator": false, "separator_block_width": 0,
-   "border": "#00f000ff", "border_top": 1, "border_right": 1, "border_bottom": 0,
-   "border_left": 0 },
-{"name":"help", "full_text": " ? ",
+{"name":"help", "full_text": "  ?  ",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right": 0, "border_bottom": 0,
    "border_left": 0 }
@@ -97,8 +93,6 @@ function handleClicks() {
       elif [[ "$widgetName" == "help" ]]; then
          swaymsg exec "foot sh -c \
             'less --header=2,0,1 --use-color --color=Hkg $HOME/.config/sway/help'" &>/dev/null
-      elif  [[ "$widgetName" == "layout" ]]; then
-         swaymsg input type:keyboard xkb_switch_layout next &>/dev/null
       elif [[ "$widgetName" == "keyboard" ]]; then
          swaymsg exec 'pkill wvkbd-mobintl || wvkbd-mobintl -l simple,cyrillic' &>/dev/null
       elif [[ "$widgetName" == "time" ]]; then
