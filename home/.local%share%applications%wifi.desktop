@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Wifi
+GenericName=Wifi
+GenericName[en_GB]=Wifi
+GenericName[ru]=Монитор процессов
+Comment=Show Wi-fi networks
+Comment[en_GB]=Show System Processes
+Comment[ru]=Просмотр списка процессов в системе
+Icon=utilities-terminal
+Exec=foot -e sh -c impala
+Terminal=false
+Categories=System;Monitor;ConsoleOnly;
+Keywords=system;process;task;resources;monitoring;performance;

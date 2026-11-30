@@ -10,6 +10,8 @@ export GNUPGHOME="$HOME/.config/gnupg"
 export CGDB_DIR="$HOME/.config/cgdb"
 export PARALLEL_HOME="$HOME/.config/parallel"
 export XDG_CURRENT_DESKTOP="sway"
+export GOPATH="$HOME/.local/share/golang"
+export GOCACHE="$HOME/.cache/golang"
 
 if [[ -z "$WAYLAND_DISPLAY" ]] && [[ -n "$XDG_VTNR" ]] && [[ "$XDG_VTNR" -eq 1 ]] ; then
     exec sway

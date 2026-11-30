@@ -25,6 +25,7 @@ vim.g.loaded_matchbracket = true
 vim.opt.termguicolors = true
 vim.opt.listchars = "tab:. "
 vim.opt.list = true
+vim.opt.tags = ".tags"
 
 vim.o.shada = nil -- turn off the useless saving of every piece of state
 

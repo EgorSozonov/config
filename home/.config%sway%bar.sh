@@ -28,38 +28,30 @@ function output() {
 
    cat <<EOF
 [
-{"name":"start", "full_text": "   ",
-   "separator": false, "separator_block_width": 0,
-   "border": "#00f000ff", "border_top": 1, "border_right":1, "border_bottom": 0},
-{"name":"time", "full_text":"  $(date '+%H:%M (%d)')  ",
-   "separator": false, "separator_block_width": 0,
-   "border": "#00f000ff", "border_top": 1, "border_right":1, "border_bottom": 0,
-   "border_left": 0 },
-{"name":"minim", "full_text": "    ",
+{"name":"minim", "full_text": "  ",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right":0, "border_bottom": 0,
-   "border_left": 0 },
+   "border_left": 1 },
 {"name":"maxim", "full_text": "   ",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right":0, "border_bottom": 0,
    "border_left": 0 },
 {"name":"close", "full_text": "   ",
    "separator": false, "separator_block_width": 0,
-   "border": "#00f000ff", "border_top": 1, "border_right": 1, "border_bottom": 0,
+   "border": "#00f000ff", "border_top": 1, "border_right": 0, "border_bottom": 0,
+   "border_left": 0 },
+{"name":"start", "full_text": "   ",
+   "separator": false, "separator_block_width": 0, "border": "#00f000ff", "border_top": 1,
+	"border_left": 1, "border_right":1, "border_bottom": 0},
+{"name":"time", "full_text":"  $(date '+%H:%M (%d)')  ",
+   "separator": false, "separator_block_width": 0,
+   "border": "#00f000ff", "border_top": 1, "border_right":1, "border_bottom": 0,
    "border_left": 0 },
 {"name":"battery", "full_text":" $batterySymb ", "color": "$batteryColor",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right": 1, "border_bottom": 0,
    "border_left": 0 },
 {"name":"keyboard", "full_text": "    ",
-   "separator": false, "separator_block_width": 0,
-   "border": "#00f000ff", "border_top": 1, "border_right": 1, "border_bottom": 0,
-   "border_left": 0 },
-{"name":"sound", "full_text": "    ",
-   "separator": false, "separator_block_width": 0,
-   "border": "#00f000ff", "border_top": 1, "border_right": 1, "border_bottom": 0,
-   "border_left": 0 },
-{"name":"wifi", "full_text": "    ",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right": 1, "border_bottom": 0,
    "border_left": 0 },
@@ -78,7 +70,7 @@ function handleClicks() {
       local widgetName=$(echo "$line" | sed 's/^,//' | jq -r '.name // empty')
 
       if [[ "$widgetName" == "start" ]]; then
-         swaymsg exec 'pkill wofi || wofi --show drun --allow-images -a --columns 2 --prompt ""' \
+         swaymsg exec 'pkill wofi || wofi --show drun --allow-images -a -W 90% --columns 3 --prompt "" --sort-order=alphabetical' \
                &>/dev/null
       elif [[ "$widgetName" == "minim" ]]; then
          swaymsg layout splith &>/dev/null
@@ -86,10 +78,6 @@ function handleClicks() {
          swaymsg layout tabbed &>/dev/null
       elif [[ "$widgetName" == "close" ]]; then
          swaymsg kill &>/dev/null
-      elif [[ "$widgetName" == "sound" ]]; then
-         swaymsg exec 'pkill alsamixer || foot sh -c alsamixer' &>/dev/null
-      elif [[ "$widgetName" == "wifi" ]]; then
-         swaymsg exec "pkill impala || foot sh -c impala" &>/dev/null
       elif [[ "$widgetName" == "help" ]]; then
          swaymsg exec "foot sh -c \
             'less --header=2,0,1 --use-color --color=Hkg $HOME/.config/sway/help'" &>/dev/null
