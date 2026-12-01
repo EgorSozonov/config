@@ -26,6 +26,7 @@ vim.opt.termguicolors = true
 vim.opt.listchars = "tab:. "
 vim.opt.list = true
 vim.opt.tags = ".tags"
+vim.opt.cursorline = true
 
 vim.o.shada = nil -- turn off the useless saving of every piece of state
 

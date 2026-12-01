@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Keyboard
+GenericName=Keyboard
+GenericName[en_GB]=Keyboard
+GenericName[ru]=Экранная клавиатура
+Comment=Show Wi-fi networks
+Comment[en_GB]=Show System Processes
+Comment[ru]=Просмотр списка процессов в системе
+Icon=utilities-terminal
+Exec=wvkbd-mobintl -l simple,cyrillic
+Terminal=false
+Categories=System;Monitor;ConsoleOnly;
+Keywords=system;process;task;resources;monitoring;performance;

@@ -51,10 +51,6 @@ function output() {
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right": 1, "border_bottom": 0,
    "border_left": 0 },
-{"name":"keyboard", "full_text": "    ",
-   "separator": false, "separator_block_width": 0,
-   "border": "#00f000ff", "border_top": 1, "border_right": 1, "border_bottom": 0,
-   "border_left": 0 },
 {"name":"help", "full_text": "  ?  ",
    "separator": false, "separator_block_width": 0,
    "border": "#00f000ff", "border_top": 1, "border_right": 0, "border_bottom": 0,
@@ -81,8 +77,6 @@ function handleClicks() {
       elif [[ "$widgetName" == "help" ]]; then
          swaymsg exec "foot sh -c \
             'less --header=2,0,1 --use-color --color=Hkg $HOME/.config/sway/help'" &>/dev/null
-      elif [[ "$widgetName" == "keyboard" ]]; then
-         swaymsg exec 'pkill wvkbd-mobintl || wvkbd-mobintl -l simple,cyrillic' &>/dev/null
       elif [[ "$widgetName" == "time" ]]; then
          swaymsg exec 'pkill calcurse || foot sh -c "calcurse"' &>/dev/null
       fi
