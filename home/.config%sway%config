@@ -30,7 +30,7 @@ exec swayidle -w \
 #toggle keyboard layouts with right Alt
 input type:keyboard {
    xkb_layout "us,ru"
-   xkb_options "ctrl:nocaps,grp:lctrl_toggle"
+   xkb_options "ctrl:nocaps,grp:lctrl_toggle,compose:ins"
 }
 
 bindsym Alt_R focus right
